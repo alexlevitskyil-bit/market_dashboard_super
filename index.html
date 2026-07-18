@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technical Long Swing System v0</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">v0 • refreshed market data • no invented prices</p>
+      <h1>Technical Long Swing System</h1>
+      <p class="subhead">A rules-based assistant that refreshes respected public market data, runs multi-method technical analysis, highlights the current actionable phase, and asks the user to confirm only after initiating the move in their brokerage account.</p>
+    </div>
+    <aside class="control-panel">
+      <h2>Tracked watchlist</h2>
+      <p id="watchlist"></p>
+      <button id="refresh-now" type="button">Refresh market data now</button>
+      <small>Source: Stooq delayed quote and daily OHLCV history. Symbols are configured in code for v0; there are no manual price inputs.</small>
+    </aside>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>Risk note:</strong> Educational technical-analysis workflow only; not financial advice. Verify every quote and order in your broker. The app refuses to produce a plan when quote recency or quote/history consistency checks fail.
+    </section>
+    <section id="status" class="status">Booting...</section>
+    <section id="cards" class="cards"></section>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h2></h2>
+          <p class="source"></p>
+        </div>
+        <span class="bias"></span>
+      </div>
+      <div class="metrics"></div>
+      <section class="analysis"></section>
+      <section class="scenarios"></section>
+      <section class="long-strategy"></section>
+      <section class="workflow"></section>
+      <section class="journal" aria-live="polite"></section>
+    </article>
+  </template>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
