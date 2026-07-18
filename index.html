@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Long Swing Gameplan Dashboard</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Respectful data • Rule based feedback • No invented prices</p>
+      <h1>Long Swing Gameplan Dashboard</h1>
+      <p class="subhead">Pull latest public quotes, analyze each symbol, and guide a user through a confirmed long-swing plan one trigger at a time.</p>
+    </div>
+    <form id="symbol-form" class="symbol-form">
+      <label for="symbols">Symbols to analyze</label>
+      <div class="row"><input id="symbols" value="AAPL, MSFT, NVDA" autocomplete="off" /><button>Analyze</button></div>
+      <small>Prices are fetched from Stooq delayed CSV quotes. If a quote cannot be verified, the dashboard refuses to invent it.</small>
+    </form>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>Trading discipline:</strong> This dashboard is an educational planning assistant, not financial advice. Confirm all orders in your broker and only click step confirmations after you have performed the action in your own account.
+    </section>
+    <section id="status" class="status">Ready.</section>
+    <section id="cards" class="cards"></section>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card-head">
+        <div><h2></h2><p class="source"></p></div>
+        <span class="badge"></span>
+      </div>
+      <div class="metrics"></div>
+      <div class="thesis"></div>
+      <div class="plan-actions"></div>
+      <ol class="steps"></ol>
+      <div class="journal"></div>
+    </article>
+  </template>
+  <script src="src/app.js"></script>
+</body>
+</html>
